@@ -164,10 +164,10 @@ Aseprite templates for each joker type (stand, user, effect) are provided in the
 Each joker template has 4 layers:
 - **Joker_Foreground** - For any joker art that should overlay all other parts of the card
 - **Frame and Joker Label** - For the card frame and the type label
-- ** Joker_Background** - For any joker art that should be "within" the card art (i.e. not overlaying the frame and label)
-- ** Background ** - UI art for the card background (background art, bezels, decals, etc.)
+- **Joker_Background** - For any joker art that should be "within" the card art (i.e. not overlaying the frame and label)
+- **Background ** - UI art for the card background (background art, bezels, decals, etc.)
 
-*** AtlasJoker files
+### AtlasJoker_* files
 Balatro loads joker art from large atlas files. We organize these based on the Jojo's part the joker belongs to (ex. `AtlasJoker_jojolion`). Data is attached to the joker that dictates which atlas to load from and which sprite index to load (detailed below).
 
 ### Configuring New Atlases
