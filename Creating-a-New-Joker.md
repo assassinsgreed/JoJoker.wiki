@@ -15,6 +15,7 @@ At a minimum, jokers should supply the following data, but more can be configure
 
 Soft & Wet is used as an example:
 
+```
 local soft_and_wet = {
     name = "soft_and_wet", -- The snake_case name used when loading sprites, localization, and JokerDisplay
     pos = { x = 0, y = 0 }, -- Index in spritesheet
