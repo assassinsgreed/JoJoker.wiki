@@ -9,6 +9,7 @@ Additionally, you may also wish to reference [Pokermon](https://github.com/Inert
 This section covers the files to change, best practices, and more. It references **Soft & Wet**'s implementation frequently to serve as an example.
 
 ## Joker Definition
+### Joker definition
 All joker definitions are stored under the `./jokers` directory. It's recommended to organize jokers by their type (stand, user, effect) and the part they belong to (ex. `stands_jojolion.lua` to make them easier to maintain.
 
 At a minimum, jokers should supply the following data, but more can be configured. It's recommended to look at Pokermon as an example of what's possible.
@@ -93,6 +94,52 @@ return {
 }
 ```
 
+### Joker localization
+Localization strings for jokers are found in `./localization/{locale key}.lua`. All strings **must** be put under the `descriptions > Joker` objects (casing and organization are important), under a key named `j_jojoker_{joker lookup key}` (ex. `j_jojoker_soft_and_wet`).
+
+Both the joker's name and description can be configured. Note that any variables exposed via the joker description's `loc_vars` key can be referenced by index here. In Soft & Wet's case, `#1#` represents the first var (current mult) and `#2#` represents the second (mult modifier).
+
+```lua
+descriptions = {
+        Joker = {
+            j_jojoker_soft_and_wet = {
+                name = "Soft & Wet",
+                text = {
+                    "Removes scoring card enhancements.",
+                    "Gain {C:mult}+#2#{} mult for each.",
+                    "{C:inactive}(Currently {C:mult}+#1#{C:inactive} Mult)"
+                }
+            }
+        },
+```
+
+### Joker Order
+We can define the order jokers are shown in the collection view by modifying the `./functions/joker_order.lua` file, by referencing the joker key:
+
+```lua
+jojoker.joker_order = {
+    -- Others
+
+    -- Part 8: Jojolion
+    "soft_and_wet",
+    -- Others
+}
+```
+
+## JokerDisplay
+We should strive to have JokerDisplay implementations for all new jokers. These can be configured in `./jokerdisplay`. It is recommended to have a file for each Jojo's part, to make it easier to maintain.
+
+Jokers are defined with the `j_jojoker_{joker key}` format (ex. `j_jojoker_soft_and_wet`) and are configured similarly to the localization strings:
+
+```lua
+jd_def["j_jojoker_soft_and_wet"] = {
+    text = {
+        { text = "+", colour = G.C.MULT },
+        { ref_table = "card.ability.extra", ref_value = "mult", retrigger_type = "mult",  colour = G.C.MULT },
+    }
+}
+```
+
 ## Card Art
 All card art is collected under the `./assets/` directory. Each file is explained in detail below.
 
@@ -130,8 +177,18 @@ If a new Atlas file is needed, be sure to configure `jokersprites.lua` to refere
 local joker_basic_atlases = {"jojolion"} -- Add the new part name here
 ```
 
-**TODO: Document joker_sprite_load.lua **
-
 These atlases are loaded into the game via 2 functions in `./functions/joker_sprite_load.lua`:
 - **joker_load_atlas** - Defines the filename prefix to find
 - ** joker_get_atlas_string** - Computes the full atlas name based on the joker's sprite data
+
+### Configuring Jokers to load art data
+All new jokers need to be added to the `JokerSprites` collection in joker_sprite_load.lua`. This defines the joker by it's common key, the atlas to load from, and the position within the atlas to load:
+
+```lua
+JokerSprites = {
+    lookup = {}, -- Currently unused
+    list = {
+        {name = "soft_and_wet", base = {pos = {x = 0, y = 0}}, part_atlas = "jojolion" },
+    }
+}
+```
