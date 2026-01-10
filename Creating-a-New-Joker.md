@@ -8,6 +8,90 @@ Additionally, you may also wish to reference [Pokermon](https://github.com/Inert
 # Implementing a New Joker
 This section covers the files to change, best practices, and more. It references **Soft & Wet**'s implementation frequently to serve as an example.
 
+## Joker Definition
+All joker definitions are stored under the `./jokers` directory. It's recommended to organize jokers by their type (stand, user, effect) and the part they belong to (ex. `stands_jojolion.lua` to make them easier to maintain.
+
+At a minimum, jokers should supply the following data, but more can be configured. It's recommended to look at Pokermon as an example of what's possible.
+
+Soft & Wet is used as an example:
+
+local soft_and_wet = {
+    name = "soft_and_wet", -- The snake_case name used when loading sprites, localization, and JokerDisplay
+    pos = { x = 0, y = 0 }, -- Index in spritesheet
+    rarity = 2, -- 0 = Common, 1 = Uncommon, 2 = Rare, 3 = Legendary
+    cost = 4, -- Gold cost
+    jtype = "Stand", -- Joker type (Stand, User, Effect). Used for some card effects, and also for filtering out values disabled in config.lua
+    jclass = "Close Range", -- Optional Joker class (Close Range, Long Range, Automatic
+    part = "jojolion", -- Part the Joker is from. See config.lua for valid values
+    blueprint_compat = false, -- Whether the joker is compatible with blueprint
+    config = { extra = { mult = 0, mult_mod = 8 } }, -- Configuration for how the joker behaves (in this case, starts with 0 mult but increases by 8)
+    loc_vars = function(self, info_queue, center) -- Variables exposed to the calculate function below
+     -- Extra logic can be performed here
+     return {vars = {center.ability.extra.mult, center.ability.extra.mult_mod}}
+   end,
+    calculate = function(self, card, context) -- Code for how the joker works
+        local m_count = 0
+
+        -- Apply mult
+        if context.cardarea == G.jokers and context.before and not context.blueprint then
+            local enhanced = {}
+            local mult_centers = {
+                [G.P_CENTERS.m_mult] = true,
+                [G.P_CENTERS.m_wild] = true,
+                [G.P_CENTERS.m_bonus] = true,
+                [G.P_CENTERS.m_stone] = true,
+                [G.P_CENTERS.m_steel] = true,
+                [G.P_CENTERS.m_glass] = true,
+                [G.P_CENTERS.m_gold] = true,
+                [G.P_CENTERS.m_lucky] = true,
+            }
+            for k,v in ipairs(context.scoring_hand) do
+                if v.config.center ~= G.P_CENTERS.c_base and not v.debuff and not v.vampired then
+                    enhanced[#enhanced+1] = v
+                    v.vampired = true
+                    
+                    if mult_centers[v.config.center] then
+                        m_count = m_count + 1
+                    end
+                    v:set_ability(G.P_CENTERS.c_base, nil, true)
+                    G.E_MANAGER:add_event(Event({
+                        func = function()
+                            v.vampired = nil
+                            return true
+                        end
+                    }))
+                end
+            end
+
+            if #enhanced > 0 and m_count > 0 then
+                card.ability.extra.mult = card.ability.extra.mult + card.ability.extra.mult_mod * m_count
+            end
+            sendDebugMessage("Soft & Wet removed " .. #enhanced .. " enhancements. Mult is now " .. card.ability.extra.mult)
+        end
+
+        -- Sound effect
+        if context.cardarea == G.jokers and context.scoring_hand then
+            if context.joker_main then
+                return {
+                    message = localize{type = 'variable', key = 'a_mult', vars = {card.ability.extra.mult}},
+                    colour = G.C.MULT,
+                    mult_mod = card.ability.extra.mult
+                }
+            end
+        end
+    end
+}
+```
+
+Each joker file must include a return statement including all jokers that you want to have enabled in game.
+
+```lua
+return {
+    name = "Jojolion Stands Jokers",
+    list = { soft_and_wet },
+}
+```
+
 ## Card Art
 All card art is collected under the `./assets/` directory. Each file is explained in detail below.
 
