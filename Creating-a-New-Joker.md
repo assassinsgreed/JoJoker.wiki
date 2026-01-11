@@ -156,7 +156,7 @@ assets
 ```
 
 ### 1x and 2x Directories
-The 1x (collection view) and 2x (in-game) directories contain the same folder structure, but at different resolutions. 1x sprites are 71px by 95px and 2x sprites are 142px by 190px.
+The 1x (mobile) and 2x (PC/console) directories contain the same folder structure, but at different resolutions. 1x sprites are 71px by 95px and 2x sprites are 142px by 190px.
 
 ### Templates
 Aseprite templates for each joker type (stand, user, effect) are provided in the `./templates` directory. Subdirectories exist for each of these types and it is recommended to save a *.aseprite file for each joker in the respective subdirectory so it's easier to maintain in the future.
