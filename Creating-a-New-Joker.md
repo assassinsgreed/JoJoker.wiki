@@ -127,7 +127,7 @@ jojoker.joker_order = {
 ```
 
 ## JokerDisplay
-We should strive to have JokerDisplay implementations for all new jokers. These can be configured in `./jokerdisplay`. It is recommended to have a file for each Jojo's part, to make it easier to maintain.
+We should strive to have JokerDisplay implementations for all new jokers that benefit from having it. These can be configured in `./jokerdisplay`. It is recommended to have a file for each Jojo's part, to make it easier to maintain.
 
 Jokers are defined with the `j_jojoker_{joker key}` format (ex. `j_jojoker_soft_and_wet`) and are configured similarly to the localization strings:
 
@@ -162,7 +162,7 @@ The 1x (mobile) and 2x (PC/console) directories contain the same folder structur
 Aseprite templates for each joker type (stand, user, effect) are provided in the `./templates` directory. Subdirectories exist for each of these types and it is recommended to save a *.aseprite file for each joker in the respective subdirectory so it's easier to maintain in the future.
 
 Each joker template has 4 layers:
-- **Joker_Foreground** - For any joker art that should overlay all other parts of the card
+- **Joker_Foreground** - For any joker art that should overlay all other parts of the card (this should only be used for legendary jokers)
 - **Frame and Joker Label** - For the card frame and the type label
 - **Joker_Background** - For any joker art that should be "within" the card art (i.e. not overlaying the frame and label)
 - **Background ** - UI art for the card background (background art, bezels, decals, etc.)
