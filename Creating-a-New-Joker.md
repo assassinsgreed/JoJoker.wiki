@@ -182,7 +182,7 @@ These atlases are loaded into the game via 2 functions in `./functions/joker_spr
 - ** joker_get_atlas_string** - Computes the full atlas name based on the joker's sprite data
 
 ### Configuring Jokers to load art data
-All new jokers need to be added to the `JokerSprites` collection in joker_sprite_load.lua`. This defines the joker by it's common key, the atlas to load from, and the position within the atlas to load:
+All new jokers need to be added to the `JokerSprites` collection in `joker_sprite_load.lua`. This defines the joker by it's common key, the atlas to load from, and the position within the atlas to load:
 
 ```lua
 JokerSprites = {
