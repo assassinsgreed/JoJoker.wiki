@@ -12,6 +12,8 @@ This section covers the files to change, best practices, and more. It references
 ### Joker definition
 All joker definitions are stored under the `./jokers` directory. It's recommended to organize jokers by their type (stand, user, effect) and the part they belong to (ex. `stands_jojolion.lua` to make them easier to maintain.
 
+Remember, it may be easiest to validate a joker is working as expected by writing Balatest tests for it (see Writing Unit Tests).
+
 At a minimum, jokers should supply the following data, but more can be configured. It's recommended to look at Pokermon as an example of what's possible.
 
 Soft & Wet is used as an example:
@@ -192,3 +194,6 @@ JokerSprites = {
     }
 }
 ```
+
+## Testing
+All new jokers **must** have Balatest tests written for them (see Writing Unit Tests). This will also make development much easier!
