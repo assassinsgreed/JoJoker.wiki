@@ -10,7 +10,7 @@ It is **strongly encouraged** to read through these repos' readmes to get an und
 
 ## DebugPlus
 DebugPlus provides two handy utilities:
-- A shortcut menu accessible via `shift` that lets you quickly tweak things while in-game
+- A shortcut menu accessible via `Tab` that lets you quickly tweak things while in-game
 - Access to the Lovely console via `/`, which will show debug output and ease test execution
 
 ## Balatest
