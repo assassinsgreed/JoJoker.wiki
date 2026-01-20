@@ -197,3 +197,12 @@ JokerSprites = {
 
 ## Testing
 All new jokers **must** have Balatest tests written for them (see Writing Unit Tests). This will also make development much easier!
+
+If a new test file is created, be sure to update `jojoker.lua` to load it. Note the second paranethesis; this is important so the test definitions are invoked and made accessible to Balatest when the game runs.
+
+```lua
+-- Load tests
+if Balatest then
+    SMODS.load_file('tests/jokers/golden_wind_tests.lua')()
+end
+```
