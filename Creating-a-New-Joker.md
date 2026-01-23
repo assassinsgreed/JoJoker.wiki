@@ -96,6 +96,8 @@ return {
 }
 ```
 
+A really great reference for what can be achieved with calculation scripts is [here](https://github.com/nh6574/VanillaRemade/wiki).
+
 ### Joker localization
 Localization strings for jokers are found in `./localization/{locale key}.lua`. All strings **must** be put under the `descriptions > Joker` objects (casing and organization are important), under a key named `j_jojoker_{joker lookup key}` (ex. `j_jojoker_soft_and_wet`).
 
