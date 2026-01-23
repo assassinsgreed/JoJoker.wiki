@@ -14,7 +14,7 @@ All joker definitions are stored under the `./jokers` directory. It's recommende
 
 Remember, it may be easiest to validate a joker is working as expected by writing Balatest tests for it (see Writing Unit Tests).
 
-At a minimum, jokers should supply the following data, but more can be configured. It's recommended to look at Pokermon as an example of what's possible.
+At a minimum, jokers should supply the following data, but more can be configured. It's recommended to look at Pokermon, as well as these resources for [code snippets](https://github.com/nh6574/VanillaRemade/wiki) and [context definitions](https://github.com/Steamodded/smods/wiki/Calculate-Functions#contexts) as an example of what's possible.
 
 Soft & Wet is used as an example:
 
@@ -95,8 +95,6 @@ return {
     list = { soft_and_wet },
 }
 ```
-
-A really great reference for what can be achieved with calculation scripts is [here](https://github.com/nh6574/VanillaRemade/wiki).
 
 ### Joker localization
 Localization strings for jokers are found in `./localization/{locale key}.lua`. All strings **must** be put under the `descriptions > Joker` objects (casing and organization are important), under a key named `j_jojoker_{joker lookup key}` (ex. `j_jojoker_soft_and_wet`).
