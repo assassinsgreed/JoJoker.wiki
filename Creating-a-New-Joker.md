@@ -115,6 +115,36 @@ descriptions = {
         },
 ```
 
+#### Localized Names
+Jojoker supports a config setting to use localized names (wherever it is possible, such as stands and some characters). To support this, define a new entry in localization files like the following. Both the name and description must be provided (even if the description doesn't change).
+
+```lua
+j_jojoker_crazy_diamond = {
+    name = "Crazy Diamond",
+    text = {
+        "Each scored {C:diamonds}Diamond{} card",
+        "gives {C:mult}+#1#{}.",
+   }
+},
+j_jojoker_crazy_diamond_alt = { -- Same key, with _alt appended
+    name = "Shining Diamond",   -- Localized name
+    text = {  -- (Most likely) same description
+        "Each scored {C:diamonds}Diamond{} card",
+        "gives {C:mult}+#1#{}.",
+    }
+},
+```
+
+Then, in the joker definition's `loc_vars`, return the key based on the config setting:
+
+```lua
+loc_vars = function(self, info_queue, center)
+return {
+    vars = {center.ability.extra.mult},
+    key = jojoker_config.use_localized_names and self.key..'_alt' or self.key
+}
+```
+
 ### Joker Order
 We can define the order jokers are shown in the collection view by modifying the `./functions/joker_order.lua` file, by referencing the joker key:
 
@@ -127,6 +157,8 @@ jojoker.joker_order = {
     -- Others
 }
 ```
+
+The order should always be first by class (Character, Effect, Stands, then Other), then ordered alphabetically within each class. The joker's part is not used in sorting. For example, Wamuu in Characters should appear before Higashikata House in Effects. This makes the collection easier to reference.
 
 ## JokerDisplay
 We should strive to have JokerDisplay implementations for all new jokers that benefit from having it. These can be configured in `./jokerdisplay`. It is recommended to have a file for each Jojo's part, to make it easier to maintain.
